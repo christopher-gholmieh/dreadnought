@@ -1,0 +1,85 @@
+# Written by: Christopher Gholmieh
+# Imports:
+
+# Datetime:
+from datetime import datetime
+
+# Argparse:
+import argparse
+
+# Loguru:
+from loguru import logger
+
+# Source:
+from source import Comparator, Scanner, Writer
+
+
+# Functions:
+def validate_arguments(arguments: argparse.Namespace) -> None:
+    """
+    This function is meant to validate the arguments parsed by
+    the argument parser. If neither compare or scan were supplied,
+    then no action will occur, hence exiting the program.
+        * This is not how the program is meant to be used.
+    """
+
+    if (arguments.compare or arguments.scan) is None:
+        # Logger:
+        logger.error("validate_arguments: Neither --compare (-c) nor --scan (-s) were supplied.")
+
+        # Logic:
+        exit(1)
+
+def acquire_timestamp() -> str:
+    return datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+
+# Program:
+if __name__ == "__main__":
+    """
+    NOTE: Both arguments (--compare, --scan) take string arguments.
+        * However, --scan's string argument is optional. It will autogenerate
+        a file path if none is provided.
+
+        * The --compare argument must have a string argument supplied, so it knows
+        which baseline to compare the system to.
+    """
+
+    # Variables (Assignment):
+    # Parser:
+    argument_parser: argparse.ArgumentParser = argparse.ArgumentParser()
+
+    # Parameters:
+    argument_parser.add_argument("--compare", "-c", type=str)
+    argument_parser.add_argument("--scan", "-s", type=str, nargs="?", const=f"{acquire_timestamp()}.sqlite")
+
+    # Arguments:
+    arguments: argparse.Namespace = argument_parser.parse_args()
+
+    # Validation:
+    validate_arguments(arguments)
+
+    # Comparison:
+    if arguments.compare:
+        # Logger:
+        logger.debug("__main__: Compare argument invoked!")
+
+    # Scan:
+    if arguments.scan:
+        # Logger:
+        logger.debug("__main__: Scan argument invoked!")
+
+        # Variables (Assignment):
+        # Structure:
+        structure: dict[str, list[dict[str, str]] | list[str]] = {
+            # Filesystem:
+            "filesystem": Scanner.scan_filesystem(),
+
+            # Packages:
+            "packages": Scanner.scan_packages(),
+
+            # Services:
+            "services": Scanner.scan_services()
+        }
+
+        # Logic:
+        Writer.construct_baseline(arguments.scan, structure)
