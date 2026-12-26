@@ -7,6 +7,9 @@ from datetime import datetime
 # Argparse:
 import argparse
 
+# Pathlib:
+from pathlib import Path
+
 # Loguru:
 from loguru import logger
 
@@ -33,6 +36,43 @@ def validate_arguments(arguments: argparse.Namespace) -> None:
 def acquire_timestamp() -> str:
     return datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
 
+def configure_logging() -> None:
+    """
+    This function configures Loguru to write logging information
+    to a timestamped file instead of the terminal where everything becomes clogged
+    and difficult to read.
+    """
+
+    # Variables (Assignment):
+    # Directory:
+    log_directory: Path = Path("logs")
+
+    # Variables (Assignment):
+    # Timestamp:
+    timestamp: str = acquire_timestamp() 
+
+    # Path:
+    log_path: Path = log_directory / f"{timestamp}.log"
+
+    # Logger:
+    logger.remove()
+
+    # Configuration:
+    logger.add(
+        # Log:
+        str(log_path),
+
+        # Level:
+        level="DEBUG",
+
+        # Encoding:
+        encoding="utf-8",
+
+        # Format:
+        format="{time:YYYY-MM-DD HH:mm:ss.SSS} | {level:<8} | {name}:{function}:{line} - {message}",
+    )
+
+
 # Program:
 if __name__ == "__main__":
     """
@@ -43,6 +83,9 @@ if __name__ == "__main__":
         * The --compare argument must have a string argument supplied, so it knows
         which baseline to compare the system to.
     """
+
+    # Logging:
+    configure_logging()
 
     # Variables (Assignment):
     # Parser:
