@@ -1,6 +1,12 @@
 # Written by: Christopher Gholmieh
 # Imports:
 
+# Pathlib:
+from pathlib import Path
+
+# Loguru:
+from loguru import logger
+
 # SQLite:
 import sqlite3
 
@@ -15,7 +21,23 @@ class Database:
 
     @staticmethod
     def construct_baseline(path: str, structure: dict[str, list[dict[str, str]] | list[str]]) -> None:
+        """
+        This function will not take action when a previous baseline with the same path already exists.
+        Later, a function to overwrite one could be added given circumstantial necessity.
+        """
+
         # Variables (Assignment):
+        # Path:
+        path_object: Path = Path(path)
+
+        # Validation:
+        if path_object.exists():
+            # Logger:
+            logger.error(f"Database.construct_baseline: path {path} already exists! Exiting..")
+
+            # Logic:
+            exit(1)
+
         # Connection:
         with sqlite3.connect(path) as connection:
             # Variables (Assignment):
@@ -87,6 +109,17 @@ class Database:
     @staticmethod
     def read_baseline(path: str) -> dict[str, list[dict[str, str]] | list[str]]:
         # Variables (Assignment):
+        # Path:
+        path_object: Path = Path(path)
+
+        # Validation:
+        if not path_object.exists():
+            # Logger:
+            logger.error(f"Database.read_baseline: path {path} does not exist! Exiting..")
+
+            # Logic:
+            exit(1)
+
         # Structure:
         structure: dict[str, list[dict[str, str]] | list[str]] = {
             # Filesystem:

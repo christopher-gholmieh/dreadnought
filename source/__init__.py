@@ -4,8 +4,11 @@
 # Comparator:
 from .comparator import Comparator
 
+# Database:
+from .database import Database
+
 # Scanner:
 from .scanner import Scanner
 
-# Database:
-from .database import Database
+# Relay:
+from .relay import Relay

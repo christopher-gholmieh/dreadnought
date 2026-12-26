@@ -11,7 +11,7 @@ import argparse
 from loguru import logger
 
 # Source:
-from source import Comparator, Scanner, Database 
+from source import Comparator, Database, Scanner, Relay
 
 
 # Functions:
@@ -62,6 +62,28 @@ if __name__ == "__main__":
     if arguments.compare:
         # Logger:
         logger.debug("__main__: Compare argument invoked!")
+
+        # Variables (Assignment):
+        # Structure:
+        system_structure: dict[str, list[dict[str, str]] | list[str]] = {
+            # Filesystem:
+            "filesystem": Scanner.scan_filesystem(),
+
+            # Packages:
+            "packages": Scanner.scan_packages(),
+
+            # Services:
+            "services": Scanner.scan_services()
+        }
+
+        # Structure:
+        baseline_structure: dict[str, list[dict[str, str]] | list[str]] = Database.read_baseline(arguments.compare)
+
+        # Logic:
+        results: dict[str, list] = Comparator.compare_baselines(system_structure, baseline_structure)
+
+        # Relay:
+        Relay.relay_results(results)
 
     # Scan:
     if arguments.scan:
