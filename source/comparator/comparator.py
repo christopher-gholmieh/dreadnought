@@ -89,6 +89,12 @@ class Comparator:
 
                 # Hash:
                 "sha256sum",
+
+                # Capabilities:
+                "capabilities",
+
+                # Attributes:
+                "attributes",
             ):
                 if system_record[attribute] != baseline_record[attribute]:
                     changes[attribute] = (

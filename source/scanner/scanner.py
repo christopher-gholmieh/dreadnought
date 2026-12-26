@@ -8,7 +8,7 @@ from concurrent.futures import ThreadPoolExecutor
 import subprocess
 
 # Utilities:
-from .utilities import acquire_permissions, acquire_hash
+from .utilities import acquire_capabilities, acquire_permissions, acquire_attributes, acquire_hash
 
 # Pathlib:
 from pathlib import Path
@@ -66,6 +66,12 @@ class Scanner:
 
                     # Hash:
                     "sha256sum": acquire_hash(path_object),
+
+                    # Capabilities:
+                    "capabilities": acquire_capabilities(path_object),
+
+                    # Attributes:
+                    "attributes": acquire_attributes(path_object),
                 }
             except (FileNotFoundError, PermissionError, OSError) as exception:
                 # Logger:

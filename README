@@ -21,5 +21,5 @@ python main.py --compare database/baseline.sqlite # This paramater cannot be omi
 ```
 
 ## Features
-Dreadnought compares the user owner, group owner, octal permission bits, and file hashes via their sha256sum. It utilizes multithreading due to the intensive I/O operations of reading many files.
+Dreadnought compares the user owner, group owner, octal permission bits, file hashes via their sha256sum, file capabilities, and file attributes. It utilizes multithreading through ThreadPoolExecutor due to the intensive I/O operations of reading many files.
 * Use the same permissions for both scans, and note that unreadable files are counted as "removed."

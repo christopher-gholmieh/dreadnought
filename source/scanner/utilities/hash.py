@@ -19,7 +19,8 @@ def acquire_hash(path_object: Path) -> str:
 
     # Logic:
     with open(path_object, "rb") as file:
-        hash_object.update(file.read())
+        while chunk := file.read(1024 * 1024):
+            hash_object.update(chunk)
 
     # Logic:
     return hash_object.hexdigest()
