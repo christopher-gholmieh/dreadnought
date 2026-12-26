@@ -7,5 +7,5 @@ from .comparator import Comparator
 # Scanner:
 from .scanner import Scanner
 
-# Writer:
-from .writer import Writer
+# Database:
+from .database import Database

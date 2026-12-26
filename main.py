@@ -11,7 +11,7 @@ import argparse
 from loguru import logger
 
 # Source:
-from source import Comparator, Scanner, Writer
+from source import Comparator, Scanner, Database 
 
 
 # Functions:
@@ -82,4 +82,4 @@ if __name__ == "__main__":
         }
 
         # Logic:
-        Writer.construct_baseline(arguments.scan, structure)
+        Database.construct_baseline(arguments.scan, structure)
