@@ -128,7 +128,7 @@ class Scanner:
             # Result:
             result: subprocess.CompletedProcess = subprocess.run(
                 # Command:
-                ["dpkg-query", "-f='${Package}\n'", "-W"],
+                ["dpkg-query", "-f=${Package}\n", "-W"],
 
                 # Encoding:
                 encoding="utf-8",
@@ -138,9 +138,6 @@ class Scanner:
 
                 # Check:
                 check=True,
-
-                # Shell:
-                shell=True,
 
                 # Text:
                 text=True,
@@ -153,7 +150,7 @@ class Scanner:
             return packages
         except subprocess.CalledProcessError:
             # Logger:
-            logger.error("Scanner.scan_packages: dpkg-query -f='${Package}\n' -W failed to run!")
+            logger.error("Scanner.scan_packages: dpkg-query -f='${Package}\\n' -W failed to run!")
 
             # Logic:
             exit(1)
