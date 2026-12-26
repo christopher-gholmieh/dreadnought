@@ -51,13 +51,15 @@ class Database:
                     permissions TEXT NOT NULL,
                     owner TEXT NOT NULL,
                     group_name TEXT NOT NULL,
-                    sha256sum TEXT NOT NULL
+                    sha256sum TEXT NOT NULL,
+                    capabilities TEXT NOT NULL,
+                    attributes TEXT NOT NULL
                 )
             """)
 
             cursor.executemany(
                 # Command:
-                "INSERT INTO filesystem VALUES (?, ?, ?, ?, ?)",
+                "INSERT INTO filesystem VALUES (?, ?, ?, ?, ?, ?, ?)",
 
                 # Parameters:
                 [(
@@ -75,6 +77,12 @@ class Database:
 
                     # Hash:
                     record["sha256sum"],
+
+                    # Capabilities:
+                    record["capabilities"],
+
+                    # Attributes:
+                    record["attributes"],
                 ) for record in structure["filesystem"]]
             )
 
@@ -139,7 +147,7 @@ class Database:
             cursor: sqlite3.Cursor = connection.cursor()
 
             # Filesystem:
-            cursor.execute("SELECT path, permissions, owner, group_name, sha256sum FROM filesystem")
+            cursor.execute("SELECT path, permissions, owner, group_name, sha256sum, capabilities, attributes FROM filesystem")
 
             # Records:
             filesystem: list[tuple[str, str, str, str, str]] = cursor.fetchall()
@@ -161,6 +169,12 @@ class Database:
 
                     # Hash:
                     "sha256sum": record[4],
+
+                    # Capabilities:
+                    "capabilities": record[5],
+
+                    # Attributes:
+                    "attributes": record[6],
                 } for record in filesystem
             ]
 
