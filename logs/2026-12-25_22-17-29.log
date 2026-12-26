@@ -1,0 +1,1 @@
+2026-12-25 22:17:29.164 | ERROR    | __main__:validate_arguments:31 - validate_arguments: Neither --compare (-c) nor --scan (-s) were supplied.

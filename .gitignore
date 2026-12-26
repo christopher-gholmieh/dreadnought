@@ -1,3 +1,4 @@
 # Written by: Christopher Gholmieh
 # Cache:
-__pycache__/
+__pycache__/database/*.sqlite*
+database/*.sqlite*
