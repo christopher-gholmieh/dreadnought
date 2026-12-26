@@ -85,23 +85,26 @@ class Scanner:
             # Logic:
             for root, directories, files in os.walk(directory):
                 # Root:
-                records.append(create_record(root))
+                record = create_record(root)
 
-                # Logic:
-                for name in directories + files:
+                if record is not None:
+                    records.append(record)
+
+                # Files:
+                for file in files:
                     # Variables (Assignment):
                     # Path:
-                    path: str = os.path.join(root, name)
+                    path: str = os.path.join(root, file)
 
                     # Record:
-                    record: dict[str, str] | None = create_record(path)
+                    record = create_record(path)
 
                     # Logic:
                     if record is not None:
                         records.append(record)
 
             # Records:
-            return records
+            return records 
 
         # Directories:
         directories: list[str] = ["/bin", "/boot", "/etc", "/lib64", "/lib", "/opt", "/sbin", "/srv", "/usr", "/var"]
@@ -125,7 +128,7 @@ class Scanner:
             # Result:
             result: subprocess.CompletedProcess = subprocess.run(
                 # Command:
-                ["dpkg-query", "-f", "'${Package}\n'", "-W"],
+                ["dpkg-query", "-f='${Package}\n'", "-W"],
 
                 # Encoding:
                 encoding="utf-8",
@@ -150,7 +153,7 @@ class Scanner:
             return packages
         except subprocess.CalledProcessError:
             # Logger:
-            logger.error("Scanner.scan_packages: dpkg-query -f '${Package}\n' failed to run!")
+            logger.error("Scanner.scan_packages: dpkg-query -f='${Package}\n' -W failed to run!")
 
             # Logic:
             exit(1)

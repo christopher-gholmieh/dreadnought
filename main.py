@@ -50,7 +50,7 @@ if __name__ == "__main__":
 
     # Parameters:
     argument_parser.add_argument("--compare", "-c", type=str)
-    argument_parser.add_argument("--scan", "-s", type=str, nargs="?", const=f"{acquire_timestamp()}.sqlite")
+    argument_parser.add_argument("--scan", "-s", type=str, nargs="?", const=f"database/{acquire_timestamp()}.sqlite")
 
     # Arguments:
     arguments: argparse.Namespace = argument_parser.parse_args()
